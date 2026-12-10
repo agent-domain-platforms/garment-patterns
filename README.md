@@ -1,0 +1,67 @@
+# FreeSewing Sandy skirt pattern editing and SVG export
+
+Regenerate a FreeSewing Sandy half-circle skirt pattern from millimetre measurements. Compose waist, waist-to-floor and seam allowance edits, check the skirt-to-waistband seam, and export pattern SVG and JSON.
+
+agent-domain-garment 0.1.0-alpha.3 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
+
+## Supported inputs
+
+- Complete sandy-straight-v1 JSON settings in millimeters: natural waist, straight waistband and one half-circle skirt panel without gathering
+- Intact schema-1 JSON project state produced by agent-domain-garment, including saved revisions, candidates, artifacts, validations and receipts
+
+## Compose operations
+
+- Adjust the natural waist and waist-to-floor measurements in one project, validating and committing each change.
+- Reopen saved state, change the seam allowance between 0 mm and 10 mm, check the geometry and export the revision.
+
+The [CLI reference and worked examples](packages/garment/README.md) show how to pass state, validation, artifact and operation references between commands. The [capability contract](packages/garment/capability.json) defines the exact request and response fields. The [platform overview](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/1f7bba9144adb5e41258e6be2a3da390a6bb956a/docs/platforms/garment.md) describes release verification.
+
+### Profile limits
+
+- Non-mm units, missing or extra settings/measurement fields, or nonfinite numeric values.
+- Measurements outside inclusive mm ranges: waist 400-1600, hips 400-2000, waistToFloor 900-1200, waistToHips 100-400.
+- Seam allowance other than 0 or 10 mm, overlap ratio other than 0 or 0.03, or a profile other than sandy-straight-v1.
+- Edits to fields other than waist, waistToFloor or seam_allowance_mm.
+- Raw CAD, PDF, SVG or .val import/conversion; arbitrary garment fitting, cloth simulation or physical fit guarantees.
+- A manifest supplied as resumable state, damaged state, stale evidence, or mismatched revision/candidate references.
+
+## Install a verified release
+
+The archive requires Node.js 22+. Source tests use pnpm 11.25.0 and Node.js 22.13+.
+
+Download the wheel or npm archive and compare its SHA-256 against the [published checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS) and [release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json). Run these commands in an npm consumer project. Adjust the archive path to match its download location.
+
+```sh
+npm install --no-audit --no-fund ./agent-domain-garment-0.1.0-alpha.3.tgz
+npm exec --offline -- adp-garment capability
+```
+
+| Archive | SHA-256 |
+| --- | --- |
+| [agent-domain-garment-0.1.0-alpha.3.tgz](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent-domain-garment-0.1.0-alpha.3.tgz) | `0d368ee61e1087a093267f02e721a532e13ef7223416866a7ec9c6e900773630` |
+
+[Canonical release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3)
+
+## Test this checkout
+
+The archive requires Node.js 22+. Source tests use pnpm 11.25.0 and Node.js 22.13+.
+
+```sh
+cd packages/garment
+pnpm install --frozen-lockfile
+pnpm test
+```
+
+See the [package README](packages/garment/README.md) for setup, the [domain index](capabilities.json) for machine-readable release information, and the [optional Skill](skills/freesewing-sandy-pattern/SKILL.md) for agent guidance.
+
+## Source and contributions
+
+The checked-in package source, tests and fixtures come from the tagged monorepo release. Contribute changes to the [canonical monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/CONTRIBUTING.md) under packages/garment. The [source manifest](source-manifest.json) records source commits and file digests. To regenerate, use the recorded version of the [generator](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/main/tools/build_domain_distributions.py) in a canonical checkout with the referenced tags and run the following from its root. Replace new-output-directory with a path that does not exist.
+
+```sh
+python tools/build_domain_distributions.py --domain garment --output new-output-directory
+```
+
+The generated checkout is under garment-patterns in the output directory. Generation uses local Git objects.
+
+[Apache-2.0 license](LICENSE) · [Package third-party notices](packages/garment/THIRD_PARTY_NOTICES.md)
