@@ -18,7 +18,7 @@
   },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "03b014d4cb97ee124e90aca6e96d46d86cb53491260ff1636d6c6ddace73335f"
+    "sha256": "e3f357627dcd2b4d233f02d0ab2093a23cd601c796dbd5a69c1aceccabd41132"
   },
   "files": {
     ".gitattributes": {
@@ -37,7 +37,7 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "bd06dbd18551c2d6a601c83ad23f5275b1746e693ef840be8f781aa09fb18ec7"
+      "sha256": "8770694920cc5c3eb72db58d93b5ce8f1d4d3659da57160ed94ddfcd83afe900"
     },
     "capabilities.json": {
       "sha256": "a5eba121d7130abac0baee2a107b6486f2314309785955a2c40ea816aa1cfc7c"

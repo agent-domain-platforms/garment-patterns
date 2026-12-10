@@ -4,6 +4,10 @@ Regenerate a FreeSewing Sandy half-circle skirt pattern from millimetre measurem
 
 agent-domain-garment 0.1.0-alpha.3 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
 
+## Existing-tool integration example
+
+[Direct FreeSewing Sandy regeneration and SVG comparison](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/freesewing-sandy/) provides runnable source, tested versions and explicit interoperability limits. [Example source](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/freesewing-sandy) is maintained in the canonical repository separately from this unchanged release snapshot. This is a maintainer-authored integration, not an official upstream extension or endorsement.
+
 ## Supported inputs
 
 - Complete sandy-straight-v1 JSON settings in millimeters: natural waist, straight waistband and one half-circle skirt panel without gathering
