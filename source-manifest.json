@@ -11,15 +11,26 @@
     "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
     "path": "capabilities.json"
   },
+  "skill": {
+    "tag": "skills-v0.1.3",
+    "commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+    "path": "skills/freesewing-sandy-pattern"
+  },
+  "example": {
+    "tag": "skills-v0.1.3",
+    "commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+    "path": "examples/verified/garment",
+    "catalog": "site/catalog.json"
+  },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "0b85dc2a6250bb6d08c72c4679e2f7f7781175d525a7db77f5c68e1f8efcc478"
+    "sha256": "211883aa626c13fb45641ac8b5759a0d3913768032da170b1ebed3cd1a911764"
   },
   "files": {
     ".gitattributes": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
       "source_path": ".gitattributes",
-      "sha256": "08cbc089f28b665077122216f0763570b2dcc833ed8cdde1b4d225dbe844dd97"
+      "sha256": "79fba5133d12b0c2ccfb1142a45c1704fc7724ea024272f5b0a67bb7730965fd"
     },
     ".gitignore": {
       "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -32,10 +43,55 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "522e777c32fca03358cfc0050043ca815317fb15b8c3b5cdc162a56923382617"
+      "sha256": "8b1bd5ca2daf37e30a8e226a9417df38ed752e40afb471fa228f3d3ff030ea96"
     },
     "capabilities.json": {
-      "sha256": "f4630caec36a36e60d40b42c1fea4c10d4e40ec22764f59b2752f55461cb58b9"
+      "sha256": "8ec26e6eb747e402b29232cfe89e5e04e030ad408c8978cad6e57c75fc679aea"
+    },
+    "examples/verified/garment/README.md": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/garment/README.md",
+      "sha256": "2c72d49bde6ad8f72bc875b01eed381fa3d57cd8ee478672c3bc9be5d072797c"
+    },
+    "examples/verified/garment/run.py": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/garment/run.py",
+      "sha256": "458f8e55876c9e23870e6343499ee485a16ad75d5c707797d64084c53a51c783"
+    },
+    "examples/verified/garment/sample/after/manifest.json": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/garment/sample/after/manifest.json",
+      "sha256": "fa54efae082afd2a377041d5c2adfd436b00d93a2f549dc5bc4cac89c5487816"
+    },
+    "examples/verified/garment/sample/after/pattern.json": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/garment/sample/after/pattern.json",
+      "sha256": "2eed1ad06b16cfeb0130e4126d7a55c1d918abe390153c4c173737d8f1d11305"
+    },
+    "examples/verified/garment/sample/after/pattern.svg": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/garment/sample/after/pattern.svg",
+      "sha256": "32b14f7e351b3681b6025d3ff6e439295402cfd6a827a7d6196ac722ac21b6f8"
+    },
+    "examples/verified/garment/sample/before/manifest.json": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/garment/sample/before/manifest.json",
+      "sha256": "441d5bea7f7a108cfc10c8e306372cf790bd4f364d155253af61d84db72dc255"
+    },
+    "examples/verified/garment/sample/before/pattern.json": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/garment/sample/before/pattern.json",
+      "sha256": "b6d10266f8a575d39d4ab657b7e99b65ae47908a99130fe0b9d625a1ed001539"
+    },
+    "examples/verified/garment/sample/before/pattern.svg": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/garment/sample/before/pattern.svg",
+      "sha256": "b242cd40dc89569a850241acf0986827402db7191283736ccec7ba3766df0ee9"
+    },
+    "examples/verified/garment/sample/workflow-result.json": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "examples/verified/garment/sample/workflow-result.json",
+      "sha256": "ae5f5623d3bcb4f905fa084c99058d0a5e0aad8a01620317a7b3c71b43e32042"
     },
     "packages/garment/.gitignore": {
       "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
@@ -158,14 +214,14 @@
       "sha256": "99f43552c1df4f3ba0c88a89ff0673f469a61e74948e3a8afdee5f5425ca7a53"
     },
     "skills/freesewing-sandy-pattern/SKILL.md": {
-      "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
       "source_path": "skills/freesewing-sandy-pattern/SKILL.md",
-      "sha256": "049f87f4d2893103dcb51630af67c80329dc877eaf9198a9f36df9d4d45398e0"
+      "sha256": "da98bdd96c33d3250eb5cfd027039d9e29d61175806664b590a21460d157d222"
+    },
+    "tools/try_workflow.py": {
+      "source_commit": "45549415d6e9a6730061b8e4b9c735eb869a0e93",
+      "source_path": "tools/try_workflow.py",
+      "sha256": "18b6717241b744dda61e7e64720bec4ee3eac2c5b02a03ba76fe9e6711f0fa96"
     }
-  },
-  "skill": {
-    "tag": "v0.1.0-alpha.9",
-    "commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-    "path": "skills/freesewing-sandy-pattern"
   }
 }

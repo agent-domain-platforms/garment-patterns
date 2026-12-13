@@ -103,5 +103,55 @@
       }
     }
   ],
-  "optional_skill": "skills/freesewing-sandy-pattern/SKILL.md"
+  "optional_skill": "skills/freesewing-sandy-pattern/SKILL.md",
+  "worked_example": {
+    "question": "Can a taller waistband keep the same skirt length?",
+    "before": "40 mm band and 475 mm panel",
+    "after": "50 mm band and 465 mm panel, still 515 mm in total",
+    "input_kind": "synthetic",
+    "runner": "Python 3.12",
+    "side_effects": "Run downloads a verified package, installs dependencies temporarily and creates local files. Plan and verify work offline.",
+    "plan_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "garment",
+      "--plan"
+    ],
+    "run_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "garment",
+      "--out",
+      "trial-garment"
+    ],
+    "verify_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "garment",
+      "--verify",
+      "trial-garment"
+    ],
+    "verify_sample_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "garment",
+      "--verify",
+      "examples/verified/garment/sample"
+    ],
+    "guide": "examples/verified/garment/README.md",
+    "receipt": "examples/verified/garment/sample/workflow-result.json",
+    "artifacts": [
+      "examples/verified/garment/sample/before/pattern.svg",
+      "examples/verified/garment/sample/after/pattern.svg"
+    ],
+    "sha256": {
+      "examples/verified/garment/sample/before/pattern.svg": "b242cd40dc89569a850241acf0986827402db7191283736ccec7ba3766df0ee9",
+      "examples/verified/garment/sample/before/pattern.json": "b6d10266f8a575d39d4ab657b7e99b65ae47908a99130fe0b9d625a1ed001539",
+      "examples/verified/garment/sample/before/manifest.json": "441d5bea7f7a108cfc10c8e306372cf790bd4f364d155253af61d84db72dc255",
+      "examples/verified/garment/sample/after/pattern.svg": "32b14f7e351b3681b6025d3ff6e439295402cfd6a827a7d6196ac722ac21b6f8",
+      "examples/verified/garment/sample/after/pattern.json": "2eed1ad06b16cfeb0130e4126d7a55c1d918abe390153c4c173737d8f1d11305",
+      "examples/verified/garment/sample/after/manifest.json": "fa54efae082afd2a377041d5c2adfd436b00d93a2f549dc5bc4cac89c5487816",
+      "examples/verified/garment/sample/workflow-result.json": "ae5f5623d3bcb4f905fa084c99058d0a5e0aad8a01620317a7b3c71b43e32042"
+    }
+  }
 }

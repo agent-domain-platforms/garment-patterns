@@ -1,8 +1,36 @@
 # FreeSewing Sandy skirt pattern editing and SVG export
 
+## Can a taller waistband keep the same skirt length?
+
+40 mm band and 475 mm panel. 50 mm band and 465 mm panel, still 515 mm in total. This example uses synthetic inputs.
+
+[pattern.svg](examples/verified/garment/sample/before/pattern.svg) · [pattern.svg](examples/verified/garment/sample/after/pattern.svg) · [Check results](examples/verified/garment/sample/workflow-result.json) · [How it works](examples/verified/garment/README.md)
+
 Change a Sandy waistband to 40 or 50 mm while preserving waist and total length. Check three explicit sizes together before exporting a pattern set.
 
 agent-domain-garment 0.1.0-alpha.4 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
+
+[Input limits and commands](packages/garment/README.md) · [Agent guide](skills/freesewing-sandy-pattern/SKILL.md) · [Machine-readable index](capabilities.json)
+
+## Check the example offline
+
+Use Python 3.12 at the root of this checkout. These commands show requirements and compare the bundled files with the saved receipt. They need no package installation.
+
+```sh
+python tools/try_workflow.py garment --plan
+python tools/try_workflow.py garment --verify examples/verified/garment/sample
+```
+
+### Repeat the workflow
+
+Install Node.js 22+ and npm first. Use a fresh output directory. The run downloads and checks the archive, installs dependencies temporarily and writes local files. It uploads nothing.
+
+```sh
+python tools/try_workflow.py garment --out trial-garment
+python tools/try_workflow.py garment --verify trial-garment
+```
+
+If you tried it, you can [report an outcome or a blocker](https://github.com/agent-domain-platforms/agent-domain-platforms/issues/new?template=workflow.yml). Reports are public. Omit private files, paths and personal details. Agents need user permission to post.
 
 ## Existing-tool integration example
 
@@ -59,7 +87,7 @@ pnpm install --frozen-lockfile
 pnpm test
 ```
 
-See the [package README](packages/garment/README.md) for setup and the [domain index](capabilities.json) for machine-readable release information. See the [optional Skill](skills/freesewing-sandy-pattern/SKILL.md) for agent guidance.
+See the [package README](packages/garment/README.md) for setup and the [domain index](capabilities.json) for machine-readable release information.
 
 ## Source and contributions
 
