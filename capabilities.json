@@ -2,35 +2,35 @@
   "schema_version": "1",
   "name": "garment-patterns",
   "status": "experimental-alpha",
-  "description": "Regenerate a FreeSewing Sandy half-circle skirt pattern from millimetre measurements. Compose waist, waist-to-floor and seam allowance edits, check the skirt-to-waistband seam, and export pattern SVG and JSON.",
+  "description": "Change a Sandy waistband to 40 or 50 mm while preserving waist and total length. Check three explicit sizes together before exporting a pattern set.",
   "relative_paths_base": "repository-root",
   "repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
   "distribution": {
-    "tag": "v0.1.0-alpha.3",
-    "source_commit": "1f7bba9144adb5e41258e6be2a3da390a6bb956a",
-    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3",
-    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json",
-    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS"
+    "tag": "v0.1.0-alpha.9",
+    "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
+    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9",
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS"
   },
   "platforms": [
     {
       "domain": "garment",
       "name": "agent-domain-garment",
-      "version": "0.1.0-alpha.3",
+      "version": "0.1.0-alpha.4",
       "runtime": "node>=22",
       "cli": "adp-garment",
       "capability": "packages/garment/capability.json",
-      "intent": "Compose constrained Sandy waist, waist-to-floor and allowance edits, regenerate geometry, validate seams, commit and export.",
+      "intent": "Change a Sandy waistband to 40 or 50 mm while preserving waist and total length. Check three explicit sizes together before exporting a pattern set.",
       "readme": "packages/garment/README.md",
       "source": "packages/garment",
       "license": "Apache-2.0",
-      "introduction": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/1f7bba9144adb5e41258e6be2a3da390a6bb956a/docs/platforms/garment.md",
+      "introduction": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/4b6ef1711a040f9af9815b120792714997d471dc/docs/platforms/garment.md",
       "release_assets": [
         {
-          "filename": "agent-domain-garment-0.1.0-alpha.3.tgz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent-domain-garment-0.1.0-alpha.3.tgz",
-          "sha256": "0d368ee61e1087a093267f02e721a532e13ef7223416866a7ec9c6e900773630",
-          "size_bytes": 44589
+          "filename": "agent-domain-garment-0.1.0-alpha.4.tgz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz",
+          "sha256": "b6f5f251bb9f7f326dd6c0db11f348dc7f87643c1e53b6d86103cd0428bae4fd",
+          "size_bytes": 51172
         }
       ],
       "install_argv": [
@@ -38,7 +38,7 @@
         "install",
         "--no-audit",
         "--no-fund",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent-domain-garment-0.1.0-alpha.3.tgz"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz"
       ],
       "capability_argv": [
         "npm",
@@ -61,9 +61,11 @@
           "tested_node": "24.22.3"
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.3/packages/garment/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/garment/capability.json",
       "selection_hints": {
         "task_phrases": [
+          "Change a Sandy waistband to 40 or 50 mm while preserving waist and total length",
+          "Check three explicit sizes together before exporting a pattern set",
           "Change a Sandy skirt's waist and keep a revision trail.",
           "Adjust waist-to-floor length and recheck the waistband.",
           "Switch seam allowance between 0 and 10 mm.",
@@ -71,25 +73,33 @@
           "Validate a candidate before exporting its pattern."
         ],
         "accepted_inputs": [
-          "Complete sandy-straight-v1 JSON settings in millimeters: natural waist, straight waistband and one half-circle skirt panel without gathering",
-          "Intact schema-1 JSON project state produced by agent-domain-garment, including saved revisions, candidates, artifacts, validations and receipts"
+          "Complete sandy-straight-v1 JSON settings in millimeters with natural waist, straight waistband and one half-circle skirt panel without gathering",
+          "Intact schema-1 JSON project state produced by agent-domain-garment, including saved revisions, candidates, artifacts, validations and receipts",
+          "Supported waistband settings or a complete table of three Sandy sizes in millimetres"
         ],
         "outputs": [
           "JSON command results, validation checks and operation receipts",
           "Schema-1 JSON project state",
           "pattern.json",
           "pattern.svg",
-          "manifest.json"
+          "manifest.json",
+          "Checked waistband geometry or a validated three-size set"
         ],
         "choose_other_route_when": [
           "Non-mm units, missing or extra settings/measurement fields, or nonfinite numeric values.",
           "Measurements outside inclusive mm ranges: waist 400-1600, hips 400-2000, waistToFloor 900-1200, waistToHips 100-400.",
           "Seam allowance other than 0 or 10 mm, overlap ratio other than 0 or 0.03, or a profile other than sandy-straight-v1.",
-          "Edits to fields other than waist, waistToFloor or seam_allowance_mm.",
+          "Automatic size inference, unrestricted grading rules or arbitrary waistband heights",
           "Raw CAD, PDF, SVG or .val import/conversion; arbitrary garment fitting, cloth simulation or physical fit guarantees.",
           "A manifest supplied as resumable state, damaged state, stale evidence, or mismatched revision/candidate references."
         ],
         "contract": "Read released_capability_url for the exact supported profile, requirements and operation semantics before installation."
+      },
+      "source_distribution": {
+        "kind": "monorepo",
+        "domain": "garment",
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/garment",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
       }
     }
   ],

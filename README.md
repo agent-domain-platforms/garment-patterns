@@ -1,31 +1,34 @@
 # FreeSewing Sandy skirt pattern editing and SVG export
 
-Regenerate a FreeSewing Sandy half-circle skirt pattern from millimetre measurements. Compose waist, waist-to-floor and seam allowance edits, check the skirt-to-waistband seam, and export pattern SVG and JSON.
+Change a Sandy waistband to 40 or 50 mm while preserving waist and total length. Check three explicit sizes together before exporting a pattern set.
 
-agent-domain-garment 0.1.0-alpha.3 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
+agent-domain-garment 0.1.0-alpha.4 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
 
 ## Existing-tool integration example
 
-[Direct FreeSewing Sandy regeneration and SVG comparison](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/freesewing-sandy/) provides runnable source, tested versions and explicit interoperability limits. [Example source](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/freesewing-sandy) is maintained in the canonical repository separately from this unchanged release snapshot. This is a maintainer-authored integration, not an official upstream extension or endorsement.
+[Direct FreeSewing Sandy regeneration and SVG comparison](https://agent-domain-platforms.github.io/agent-domain-platforms/integrations/freesewing-sandy/) provides runnable source, tested versions and explicit interoperability limits. The maintainers publish the [example source](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/main/integrations/freesewing-sandy) separately from this release snapshot.
 
 ## Supported inputs
 
-- Complete sandy-straight-v1 JSON settings in millimeters: natural waist, straight waistband and one half-circle skirt panel without gathering
+- Complete sandy-straight-v1 JSON settings in millimeters with natural waist, straight waistband and one half-circle skirt panel without gathering
 - Intact schema-1 JSON project state produced by agent-domain-garment, including saved revisions, candidates, artifacts, validations and receipts
+- Supported waistband settings or a complete table of three Sandy sizes in millimetres
 
 ## Compose operations
 
+- Change a Sandy waistband to 40 or 50 mm while preserving waist and total length.
+- Experimental — Check three explicit sizes together before exporting a pattern set.
 - Adjust the natural waist and waist-to-floor measurements in one project, validating and committing each change.
 - Reopen saved state, change the seam allowance between 0 mm and 10 mm, check the geometry and export the revision.
 
-The [CLI reference and worked examples](packages/garment/README.md) show how to pass state, validation, artifact and operation references between commands. The [capability contract](packages/garment/capability.json) defines the exact request and response fields. The [platform overview](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/1f7bba9144adb5e41258e6be2a3da390a6bb956a/docs/platforms/garment.md) describes release verification.
+The [CLI reference and worked examples](packages/garment/README.md) show how to pass state, validation, artifact and operation references between commands. The [capability contract](packages/garment/capability.json) defines the exact request and response fields. The [platform overview](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/4b6ef1711a040f9af9815b120792714997d471dc/docs/platforms/garment.md) describes release verification.
 
-### Profile limits
+### Choose another workflow in these cases
 
 - Non-mm units, missing or extra settings/measurement fields, or nonfinite numeric values.
 - Measurements outside inclusive mm ranges: waist 400-1600, hips 400-2000, waistToFloor 900-1200, waistToHips 100-400.
 - Seam allowance other than 0 or 10 mm, overlap ratio other than 0 or 0.03, or a profile other than sandy-straight-v1.
-- Edits to fields other than waist, waistToFloor or seam_allowance_mm.
+- Automatic size inference, unrestricted grading rules or arbitrary waistband heights
 - Raw CAD, PDF, SVG or .val import/conversion; arbitrary garment fitting, cloth simulation or physical fit guarantees.
 - A manifest supplied as resumable state, damaged state, stale evidence, or mismatched revision/candidate references.
 
@@ -33,22 +36,22 @@ The [CLI reference and worked examples](packages/garment/README.md) show how to 
 
 The archive requires Node.js 22+. Source tests use pnpm 11.25.0 and Node.js 22.13+.
 
-Download the wheel or npm archive and compare its SHA-256 against the [published checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/SHA256SUMS) and [release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/release-manifest.json). Run these commands in an npm consumer project. Adjust the archive path to match its download location.
+Download the npm archive listed below. Check its SHA-256 against the [published checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS) and [release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json). Run these commands in an npm consumer project. Adjust the archive path to match its download location.
 
 ```sh
-npm install --no-audit --no-fund ./agent-domain-garment-0.1.0-alpha.3.tgz
+npm install --no-audit --no-fund ./agent-domain-garment-0.1.0-alpha.4.tgz
 npm exec --offline -- adp-garment capability
 ```
 
 | Archive | SHA-256 |
 | --- | --- |
-| [agent-domain-garment-0.1.0-alpha.3.tgz](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.3/agent-domain-garment-0.1.0-alpha.3.tgz) | `0d368ee61e1087a093267f02e721a532e13ef7223416866a7ec9c6e900773630` |
+| [agent-domain-garment-0.1.0-alpha.4.tgz](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz) | `b6f5f251bb9f7f326dd6c0db11f348dc7f87643c1e53b6d86103cd0428bae4fd` |
 
-[Canonical release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.3)
+[Canonical release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9)
 
 ## Test this checkout
 
-The archive requires Node.js 22+. Source tests use pnpm 11.25.0 and Node.js 22.13+.
+The archive requires Node.js 22+. Source tests use pnpm 11.25.0 and Node.js 22.13+. Start at the root of the checkout.
 
 ```sh
 cd packages/garment
@@ -56,7 +59,7 @@ pnpm install --frozen-lockfile
 pnpm test
 ```
 
-See the [package README](packages/garment/README.md) for setup, the [domain index](capabilities.json) for machine-readable release information, and the [optional Skill](skills/freesewing-sandy-pattern/SKILL.md) for agent guidance.
+See the [package README](packages/garment/README.md) for setup and the [domain index](capabilities.json) for machine-readable release information. See the [optional Skill](skills/freesewing-sandy-pattern/SKILL.md) for agent guidance.
 
 ## Source and contributions
 
