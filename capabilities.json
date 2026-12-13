@@ -131,6 +131,13 @@
       "--verify",
       "trial-garment"
     ],
+    "summary_argv": [
+      "python",
+      "tools/try_workflow.py",
+      "garment",
+      "--summary",
+      "trial-garment"
+    ],
     "verify_sample_argv": [
       "python",
       "tools/try_workflow.py",
@@ -138,6 +145,7 @@
       "--verify",
       "examples/verified/garment/sample"
     ],
+    "local_source": null,
     "guide": "examples/verified/garment/README.md",
     "receipt": "examples/verified/garment/sample/workflow-result.json",
     "artifacts": [
