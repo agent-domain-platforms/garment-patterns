@@ -14,6 +14,19 @@ agent-domain-garment 0.1.0-alpha.4 is an experimental alpha. This source distrib
 
 [Input limits and commands](packages/garment/README.md) · [Agent guide](skills/freesewing-sandy-pattern/SKILL.md) · [Machine-readable index](capabilities.json)
 
+## Check your inputs
+
+Use [first-check.json](first-check.json) to compare your files with this version's supported inputs.
+The [online guide](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/#your-files) also links to the release and examples.
+Before opening files, run the version check in the JSON guide. Stop if
+`/result/package/version` is missing or differs from
+`0.1.0-alpha.4`.
+
+For a local trial, start with these synthetic source files. Source digests in the JSON guide cover the
+originals. Use fresh copies and review all conditions before running each command.
+
+- [examples/sandy.json](packages/garment/examples/sandy.json) → my-sandy.json. In a checkout, copy examples/sandy.json. In a consumer npm project, copy node_modules/agent-domain-garment/examples/sandy.json instead. Run the offline npm commands in the project with the installed package.
+
 ## Check the example offline
 
 Use Python 3.12 at the root of this checkout. These commands show requirements and compare the bundled files with the saved receipt. They need no package installation.

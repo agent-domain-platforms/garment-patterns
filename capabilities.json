@@ -161,5 +161,23 @@
       "examples/verified/garment/sample/after/manifest.json": "fa54efae082afd2a377041d5c2adfd436b00d93a2f549dc5bc4cac89c5487816",
       "examples/verified/garment/sample/workflow-result.json": "ae5f5623d3bcb4f905fa084c99058d0a5e0aad8a01620317a7b3c71b43e32042"
     }
+  },
+  "first_check": {
+    "path": "first-check.json",
+    "sha256": "d52a42e803f752ee3a3bc3254bcfc4d7d657ba5a99e534b7f8cfb623060ecda3",
+    "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/#your-files",
+    "version_check": {
+      "argv": [
+        "npm",
+        "exec",
+        "--offline",
+        "--",
+        "adp-garment",
+        "capability"
+      ],
+      "json_pointer": "/result/package/version",
+      "expected": "0.1.0-alpha.4",
+      "stop_on_mismatch": true
+    }
   }
 }
