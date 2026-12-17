@@ -6,11 +6,11 @@ Change the waist or length of a FreeSewing Sandy skirt. Compare the waistband at
 
 40 mm band and 475 mm panel. 50 mm band and 465 mm panel, still 515 mm in total. This example uses synthetic inputs.
 
-[pattern.svg](examples/verified/garment/sample/before/pattern.svg) · [pattern.svg](examples/verified/garment/sample/after/pattern.svg) · [How to measure the stitching line and reject a stale pattern](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.4/examples/decisions/garment) · [Check results](examples/verified/garment/sample/workflow-result.json) · [How it works](examples/verified/garment/README.md)
+[pattern.svg](examples/verified/garment/sample/before/pattern.svg) · [pattern.svg](examples/verified/garment/sample/after/pattern.svg) · [How to measure the stitching line and reject a stale pattern](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.5/examples/decisions/garment) · [Check results](examples/verified/garment/sample/workflow-result.json) · [How it works](examples/verified/garment/README.md)
 
 Change a Sandy waistband to 40 or 50 mm while preserving waist and total length. Check three explicit sizes together before exporting a pattern set.
 
-agent-domain-garment 0.1.0-alpha.4 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
+agent-domain-garment 0.1.0-alpha.5 is an experimental alpha. This source distribution is maintained from the [Agent Domain Platforms monorepo](https://github.com/agent-domain-platforms/agent-domain-platforms) and uses the same package and public release archives.
 
 [Input limits and commands](packages/garment/README.md) · [Agent guide](skills/freesewing-sandy-pattern/SKILL.md) · [Machine-readable index](capabilities.json)
 
@@ -20,7 +20,7 @@ Use [first-check.json](first-check.json) to compare your files with this version
 The [online guide](https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/#your-files) also links to the release and examples.
 Before opening files, run the version check in the JSON guide. Stop if
 `/result/package/version` is missing or differs from
-`0.1.0-alpha.4`.
+`0.1.0-alpha.5`.
 
 For a local trial, start with these synthetic source files. Source digests in the JSON guide cover the
 originals. Use fresh copies and review all conditions before running each command.
@@ -60,12 +60,14 @@ The summary checks the bundled run locally. It leaves out personal paths and fil
 
 ## Compose operations
 
+- Check the physical scale of a Sandy SVG against its reference rectangle.
+- Experimental. Change waist and waist-to-floor measurements together in a single candidate.
 - Change a Sandy waistband to 40 or 50 mm while preserving waist and total length.
 - Experimental — Check three explicit sizes together before exporting a pattern set.
 - Adjust the natural waist and waist-to-floor measurements in one project, validating and committing each change.
 - Reopen saved state, change the seam allowance between 0 mm and 10 mm, check the geometry and export the revision.
 
-The [CLI reference and worked examples](packages/garment/README.md) show how to pass state, validation, artifact and operation references between commands. The [capability contract](packages/garment/capability.json) defines the exact request and response fields. The [platform overview](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/4b6ef1711a040f9af9815b120792714997d471dc/docs/platforms/garment.md) describes release verification.
+The [CLI reference and worked examples](packages/garment/README.md) show how to pass state, validation, artifact and operation references between commands. The [capability contract](packages/garment/capability.json) defines the exact request and response fields. The [platform overview](https://github.com/agent-domain-platforms/agent-domain-platforms/blob/97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8/docs/platforms/garment.md) describes release verification.
 
 ### Choose another workflow in these cases
 
@@ -80,18 +82,18 @@ The [CLI reference and worked examples](packages/garment/README.md) show how to 
 
 The archive requires Node.js 22+. Source tests use pnpm 11.25.0 and Node.js 22.13+.
 
-Download the npm archive listed below. Check its SHA-256 against the [published checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS) and [release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json). Run these commands in an npm consumer project. Adjust the archive path to match its download location.
+Download the npm archive listed below. Check its SHA-256 against the [published checksums](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS) and [release manifest](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json). Run these commands in an npm consumer project. Adjust the archive path to match its download location.
 
 ```sh
-npm install --no-audit --no-fund ./agent-domain-garment-0.1.0-alpha.4.tgz
+npm install --no-audit --no-fund ./agent-domain-garment-0.1.0-alpha.5.tgz
 npm exec --offline -- adp-garment capability
 ```
 
 | Archive | SHA-256 |
 | --- | --- |
-| [agent-domain-garment-0.1.0-alpha.4.tgz](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz) | `b6f5f251bb9f7f326dd6c0db11f348dc7f87643c1e53b6d86103cd0428bae4fd` |
+| [agent-domain-garment-0.1.0-alpha.5.tgz](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz) | `e8f2de63226641d7d30febf693a0337e99db2ab0300c57ca26234988d0f521e6` |
 
-[Canonical release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9)
+[Canonical release](https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10)
 
 ## Test this checkout
 

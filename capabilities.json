@@ -6,31 +6,31 @@
   "relative_paths_base": "repository-root",
   "repository": "https://github.com/agent-domain-platforms/agent-domain-platforms",
   "distribution": {
-    "tag": "v0.1.0-alpha.9",
-    "source_commit": "4b6ef1711a040f9af9815b120792714997d471dc",
-    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.9",
-    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json",
-    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/SHA256SUMS"
+    "tag": "v0.1.0-alpha.10",
+    "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+    "release_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/tag/v0.1.0-alpha.10",
+    "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json",
+    "checksums_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/SHA256SUMS"
   },
   "platforms": [
     {
       "domain": "garment",
       "name": "agent-domain-garment",
-      "version": "0.1.0-alpha.4",
+      "version": "0.1.0-alpha.5",
       "runtime": "node>=22",
       "cli": "adp-garment",
       "capability": "packages/garment/capability.json",
-      "intent": "Change a Sandy waistband to 40 or 50 mm while preserving waist and total length. Check three explicit sizes together before exporting a pattern set.",
+      "intent": "Regenerate a FreeSewing Sandy skirt pattern and SVG. Check seam lengths, change waistband height while preserving total length and validate a set of three sizes.",
       "readme": "packages/garment/README.md",
       "source": "packages/garment",
       "license": "Apache-2.0",
-      "introduction": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/4b6ef1711a040f9af9815b120792714997d471dc/docs/platforms/garment.md",
+      "introduction": "https://github.com/agent-domain-platforms/agent-domain-platforms/blob/97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8/docs/platforms/garment.md",
       "release_assets": [
         {
-          "filename": "agent-domain-garment-0.1.0-alpha.4.tgz",
-          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz",
-          "sha256": "b6f5f251bb9f7f326dd6c0db11f348dc7f87643c1e53b6d86103cd0428bae4fd",
-          "size_bytes": 51172
+          "filename": "agent-domain-garment-0.1.0-alpha.5.tgz",
+          "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz",
+          "sha256": "e8f2de63226641d7d30febf693a0337e99db2ab0300c57ca26234988d0f521e6",
+          "size_bytes": 59906
         }
       ],
       "install_argv": [
@@ -38,7 +38,7 @@
         "install",
         "--no-audit",
         "--no-fund",
-        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/agent-domain-garment-0.1.0-alpha.4.tgz"
+        "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/agent-domain-garment-0.1.0-alpha.5.tgz"
       ],
       "capability_argv": [
         "npm",
@@ -61,7 +61,7 @@
           "tested_node": "24.22.3"
         }
       ],
-      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.9/packages/garment/capability.json",
+      "released_capability_url": "https://raw.githubusercontent.com/agent-domain-platforms/agent-domain-platforms/v0.1.0-alpha.10/packages/garment/capability.json",
       "selection_hints": {
         "task_phrases": [
           "Change a Sandy waistband to 40 or 50 mm while preserving waist and total length",
@@ -98,8 +98,8 @@
       "source_distribution": {
         "kind": "monorepo",
         "domain": "garment",
-        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.9/packages/garment",
-        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.9/release-manifest.json"
+        "url": "https://github.com/agent-domain-platforms/agent-domain-platforms/tree/v0.1.0-alpha.10/packages/garment",
+        "manifest_url": "https://github.com/agent-domain-platforms/agent-domain-platforms/releases/download/v0.1.0-alpha.10/release-manifest.json"
       }
     }
   ],
@@ -153,18 +153,18 @@
       "examples/verified/garment/sample/after/pattern.svg"
     ],
     "sha256": {
-      "examples/verified/garment/sample/before/pattern.svg": "b242cd40dc89569a850241acf0986827402db7191283736ccec7ba3766df0ee9",
-      "examples/verified/garment/sample/before/pattern.json": "b6d10266f8a575d39d4ab657b7e99b65ae47908a99130fe0b9d625a1ed001539",
-      "examples/verified/garment/sample/before/manifest.json": "441d5bea7f7a108cfc10c8e306372cf790bd4f364d155253af61d84db72dc255",
-      "examples/verified/garment/sample/after/pattern.svg": "32b14f7e351b3681b6025d3ff6e439295402cfd6a827a7d6196ac722ac21b6f8",
-      "examples/verified/garment/sample/after/pattern.json": "2eed1ad06b16cfeb0130e4126d7a55c1d918abe390153c4c173737d8f1d11305",
-      "examples/verified/garment/sample/after/manifest.json": "fa54efae082afd2a377041d5c2adfd436b00d93a2f549dc5bc4cac89c5487816",
-      "examples/verified/garment/sample/workflow-result.json": "ae5f5623d3bcb4f905fa084c99058d0a5e0aad8a01620317a7b3c71b43e32042"
+      "examples/verified/garment/sample/before/pattern.svg": "84a3e2eea3fcac1324ed8147934eba022e24a19c2efa2636ed75ff1254d6112e",
+      "examples/verified/garment/sample/before/pattern.json": "4bd81ee90874767c7932553e7641549f630f24d409ca2890835b61e071c508d0",
+      "examples/verified/garment/sample/before/manifest.json": "8574d66a7947b965c0045f9ea1e42d1d9824a60be6de000ff7ffcbacfeb3bb25",
+      "examples/verified/garment/sample/after/pattern.svg": "17649008a370b048fb52cbe11c337f6a1aa4fd21697b0022e16243eab7f15e56",
+      "examples/verified/garment/sample/after/pattern.json": "8a4b841db803ac82ada2ebe5ff29d73b39be29798ee3f21272d2fe1938a36afb",
+      "examples/verified/garment/sample/after/manifest.json": "d145a93fd6b4a658e43a7888707c326b5b5b832942b7b4088e5a163e0a32309b",
+      "examples/verified/garment/sample/workflow-result.json": "bd2503e3e023ddc2364657253acdeaaca70ad8d4c83a20551cc9e6149e55ea2d"
     }
   },
   "first_check": {
     "path": "first-check.json",
-    "sha256": "d52a42e803f752ee3a3bc3254bcfc4d7d657ba5a99e534b7f8cfb623060ecda3",
+    "sha256": "78c719dc77e1383a944368c3aed35d8bd46b54dcd8d0da1dbe567c05f87d3d9f",
     "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/#your-files",
     "version_check": {
       "argv": [
@@ -176,7 +176,7 @@
         "capability"
       ],
       "json_pointer": "/result/package/version",
-      "expected": "0.1.0-alpha.4",
+      "expected": "0.1.0-alpha.5",
       "stop_on_mismatch": true
     }
   }

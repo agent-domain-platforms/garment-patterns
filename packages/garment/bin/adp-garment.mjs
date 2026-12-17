@@ -3,8 +3,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { DomainError, failure, requireThat } from '../src/contracts.mjs';
-import { initialize, inspect, runOperation } from '../src/operations.mjs';
+import { compareCommittedSvg, initialize, inspect, runOperation } from '../src/operations.mjs';
 import { findReceipt, queryState, transact } from '../src/state.mjs';
+import { diagnoseScale } from '../src/svg-scale.mjs';
 
 const schemas = {
   capability: { required: [] },
@@ -13,10 +14,12 @@ const schemas = {
   inspect: { required: ['state'], optional: ['candidate', 'revision', 'grade'] },
   status: { required: ['state', 'operation-id'] },
   edit: { required: ['state', 'base', 'field', 'value', 'operation-id'] },
+  'edit-measurements': { required: ['state', 'base', 'input', 'operation-id'] },
   regenerate: { required: ['state', 'candidate', 'operation-id'] },
   validate: { required: ['state', 'candidate', 'operation-id'], optional: ['artifact'] },
   commit: { required: ['state', 'candidate', 'validation', 'operation-id'] },
   export: { required: ['state', 'out', 'operation-id'], optional: ['revision'] },
+  'diagnose-scale': { required: ['svg'], optional: ['state', 'revision'] },
   grade: { required: ['state', 'base', 'input', 'operation-id'] },
   'export-grade': { required: ['state', 'grade', 'out', 'operation-id'] },
 };
@@ -57,6 +60,14 @@ const success = (command, result) => ({ ok: true, command, result });
 function dispatch(command, flags) {
   if (command === 'capability') return success(command, localJson('capability.json'));
   if (command === 'version') return success(command, { version: localJson('package.json').version });
+  if (command === 'diagnose-scale') {
+    const { svg, state, revision } = flags;
+    requireThat(state !== undefined || revision === undefined, 'INVALID_ARGUMENT', '--revision requires --state.');
+    const result = diagnoseScale(fs.readFileSync(svg));
+    const reference = state === undefined ? null
+      : queryState(path.resolve(state), data => compareCommittedSvg(data, revision, result.svg_sha256));
+    return success(command, { ...result, reference });
+  }
   const { state, 'operation-id': operationId, ...args } = flags;
   const statePath = path.resolve(state);
   if (command === 'inspect') {
@@ -78,6 +89,10 @@ function dispatch(command, flags) {
   }
   if (command === 'grade') {
     args.table = readInput(args.input);
+    delete args.input;
+  }
+  if (command === 'edit-measurements') {
+    args.changes = readInput(args.input);
     delete args.input;
   }
   if (command === 'export' || command === 'export-grade') args.out = path.resolve(args.out);
