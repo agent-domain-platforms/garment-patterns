@@ -24,7 +24,7 @@
   },
   "generator": {
     "path": "tools/build_domain_distributions.py",
-    "sha256": "29a20bbaad9a6d4652e40a33fffc1d037ee7625fb1a181d51a95f60a418244c7"
+    "sha256": "ab0376f0b6fd201f2b2c97d13c8b1ea4f6aa0b6a6148ec505e0f6918ae59e13a"
   },
   "files": {
     ".gitattributes": {
@@ -43,10 +43,10 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "README.md": {
-      "sha256": "dab9989ecf8c211ff9272c98cc98abbf206dc567c30350db920792e07cb9b1cf"
+      "sha256": "65801aea710381c6383b2ed79d5cd4a020cb9d3bb8a14fa6b96a6f4fbdf934fe"
     },
     "capabilities.json": {
-      "sha256": "9a8746d020e2332fc912c72dc0aa9917824a1634303ab0be51c696b0305e4757"
+      "sha256": "3bcf5847433b63736ae25d429e6da5280556df2b48d5522b629721e131b645ac"
     },
     "examples/verified/garment/README.md": {
       "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -94,7 +94,7 @@
       "sha256": "bd2503e3e023ddc2364657253acdeaaca70ad8d4c83a20551cc9e6149e55ea2d"
     },
     "first-check.json": {
-      "sha256": "78c719dc77e1383a944368c3aed35d8bd46b54dcd8d0da1dbe567c05f87d3d9f"
+      "sha256": "f65a5de338207ebdf7d5862b286ab56557c5c52baef8775e9d151d202bf53299"
     },
     "packages/garment/.gitignore": {
       "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -107,9 +107,9 @@
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
     },
     "packages/garment/README.md": {
-      "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
+      "source_commit": "19b845fbe2f8b7c17875456193a65ed743322352",
       "source_path": "packages/garment/README.md",
-      "sha256": "78891390961057077a13c019ac2143148dc13a50738dedae856cf5136b8b7058"
+      "sha256": "2760fcb57d401190ca6d4d0aa8892df7a4f4dfe6d7755a9fdf4f947006158801"
     },
     "packages/garment/THIRD_PARTY_NOTICES.md": {
       "source_commit": "97a2e0eb0d74e0ac1db9382f36e0e327d1e75ee8",
@@ -248,6 +248,6 @@
     "inputs_path": "docs/first-checks/inputs/garment.json",
     "inputs_sha256": "436c750090d75015fd211e5ab34b4fcec31f9334d04fafabd0aab922a39613ea",
     "helper": "tools/first_checks.py",
-    "helper_sha256": "d70318d15e7eb1a247021c5f523ed66a9bad2f7fea0c3d4a1c9fade78718e8e1"
+    "helper_sha256": "e52830b15e0585388f48cd398607f7c9cbe39b1f8298abc29d2573944f44bb3d"
   }
 }

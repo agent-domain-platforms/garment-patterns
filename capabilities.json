@@ -164,7 +164,7 @@
   },
   "first_check": {
     "path": "first-check.json",
-    "sha256": "78c719dc77e1383a944368c3aed35d8bd46b54dcd8d0da1dbe567c05f87d3d9f",
+    "sha256": "f65a5de338207ebdf7d5862b286ab56557c5c52baef8775e9d151d202bf53299",
     "guide": "https://agent-domain-platforms.github.io/agent-domain-platforms/tasks/garment/#your-files",
     "version_check": {
       "argv": [
