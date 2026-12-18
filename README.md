@@ -6,7 +6,7 @@ Change the waist or length of a FreeSewing Sandy skirt. Compare the waistband at
 
 40 mm band and 475 mm panel. 50 mm band and 465 mm panel, still 515 mm in total. This example uses synthetic inputs.
 
-[pattern.svg](examples/verified/garment/sample/before/pattern.svg) · [pattern.svg](examples/verified/garment/sample/after/pattern.svg) · [How to measure the stitching line and reject a stale pattern](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.5/examples/decisions/garment) · [Check results](examples/verified/garment/sample/workflow-result.json) · [How it works](examples/verified/garment/README.md)
+[pattern.svg](examples/verified/garment/sample/before/pattern.svg) · [pattern.svg](examples/verified/garment/sample/after/pattern.svg) · [How to measure the stitching line and reject a stale pattern](https://github.com/agent-domain-platforms/agent-domain-platforms/tree/skills-v0.1.6/examples/decisions/garment) · [Check results](examples/verified/garment/sample/workflow-result.json) · [How it works](examples/verified/garment/README.md)
 
 Change a Sandy waistband to 40 or 50 mm while preserving waist and total length. Check three explicit sizes together before exporting a pattern set.
 
